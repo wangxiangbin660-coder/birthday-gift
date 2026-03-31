@@ -1,0 +1,109 @@
+/* ============================================================
+   字体引入：
+   - Great Vibes      → 西文装饰标题（浪漫草书）
+   - Cormorant Infant → 西文正文衬线（古典优雅）
+   - Noto Serif SC    → 中文衬线
+   - Playfair Display → 西文Italic（印章字母用）
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   设计系统 Token
+   ============================================================ */
+@theme {
+  --font-script:    "Great Vibes", cursive;
+  --font-serif:     "Cormorant Infant", "Noto Serif SC", serif;
+  --font-serif-cn:  "Noto Serif SC", serif;
+
+  /* 调色板：星夜蓝 + 月光银 + 深邃蓝 */
+  --color-parchment:      #eef4fc;   /* 月光纸底色 */
+  --color-parchment-dark: #dce8f8;   /* 稍深月光纸 */
+  --color-ink:            #1a2e4a;   /* 深蓝墨色 - 主文字 */
+  --color-ink-light:      #3a6090;   /* 中蓝 - 次级文字 */
+  --color-gold:           #5ba8e0;   /* 星蓝色 - 装饰（替代金色） */
+  --color-gold-bright:    #88c8f8;   /* 亮星蓝 - 高光 */
+  --color-rose:           #7890c8;   /* 蓝紫 - 点缀 */
+  --color-canvas:         #050d1a;   /* 深邃星夜背景 */
+}
+
+/* ============================================================
+   基础样式
+   ============================================================ */
+body {
+  font-family: "Noto Serif SC", serif;
+  background-color: var(--color-canvas);
+  color: var(--color-parchment);
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  height: 100vh;
+}
+
+/* ============================================================
+   动效 Keyframes
+   ============================================================ */
+
+/* 主背景光晕脉动 */
+@keyframes ambientPulse {
+  0%,  100% { opacity: 0.52; transform: scale(1);    }
+  50%        { opacity: 0.66; transform: scale(1.04); }
+}
+
+.ambient-pulse {
+  animation: ambientPulse 8s ease-in-out infinite;
+}
+
+/* 音频按钮播放中呼吸动效 */
+@keyframes audioPulse {
+  0%,  100% { box-shadow: 0 0 0 0   rgba(91, 168, 224, 0.4); }
+  50%        { box-shadow: 0 0 0 7px rgba(91, 168, 224, 0);   }
+}
+
+.audio-playing {
+  animation: audioPulse 2.2s ease-in-out infinite;
+}
+
+/* 提示文字浮现 */
+@keyframes hintFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.hint-fade-in {
+  animation: hintFadeIn 1.2s ease-out both;
+  animation-delay: 1.5s;
+}
+
+/* 蜡封微微跳动，引导用户点击（仅 scale，定位由父层 div 负责） */
+@keyframes sealBounce {
+  0%,  100% { transform: scale(1);    }
+  50%        { transform: scale(1.05); }
+}
+
+.seal-idle {
+  animation: sealBounce 2.8s ease-in-out infinite;
+}
+
+/* ============================================================
+   3D 信封工具类
+   ============================================================ */
+.perspective   { perspective: 1200px; }
+.preserve-3d   { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+
+/* ============================================================
+   无障碍：尊重用户减少动效偏好
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-pulse,
+  .audio-playing,
+  .hint-fade-in,
+  .seal-idle {
+    animation: none;
+  }
+}
