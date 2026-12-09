@@ -39,7 +39,18 @@ export default function CardEditor({ data, onChange }: CardEditorProps) {
   };
 
   const handlePhotoChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files: File[] = Array.from(e.target.files ?? []) as File[];
+    const files: File[] = [];
+    const fileList = e.currentTarget.files;
+
+    if (fileList) {
+      for (let i = 0; i < fileList.length; i++) {
+        const file = fileList.item(i);
+        if (file) {
+          files.push(file);
+        }
+      }
+    }
+
     e.target.value = '';
 
     if (files.length === 0) return;
@@ -51,13 +62,13 @@ export default function CardEditor({ data, onChange }: CardEditorProps) {
       return;
     }
 
-    const selectedFiles = files.slice(0, remaining);
+    const selectedFiles: File[] = files.slice(0, remaining);
 
     if (files.length > remaining) {
       alert(`最多还能添加${remaining}张照片，本次只会添加前${remaining}张。`);
     }
 
-    const validFiles = selectedFiles.filter((file) => {
+    const validFiles: File[] = selectedFiles.filter((file: File) => {
       if (!file.type.startsWith('image/')) {
         alert(`${file.name} 不是图片文件，已跳过。`);
         return false;
@@ -73,7 +84,7 @@ export default function CardEditor({ data, onChange }: CardEditorProps) {
 
     try {
       const photoResults = await Promise.all(
-        validFiles.map((file) => {
+        validFiles.map((file: File) => {
           return new Promise<string>((resolve, reject) => {
             const reader = new FileReader();
 
@@ -186,7 +197,6 @@ export default function CardEditor({ data, onChange }: CardEditorProps) {
         />
       </label>
 
-      {/* 多照片上传 */}
       <div style={{ marginTop: '8px' }}>
         <label style={labelStyle}>
           上传专属照片（最多12张）
