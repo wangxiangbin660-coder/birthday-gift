@@ -39,7 +39,7 @@ export default function CardEditor({ data, onChange }: CardEditorProps) {
   };
 
   const handlePhotoChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
+    const files: File[] = Array.from(e.target.files ?? []) as File[];
     e.target.value = '';
 
     if (files.length === 0) return;
@@ -266,4 +266,3 @@ export default function CardEditor({ data, onChange }: CardEditorProps) {
     </div>
   );
 }
-
